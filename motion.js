@@ -136,37 +136,7 @@
     tgl.addEventListener('animationend', () => tgl.classList.remove('sq'));
   }
 
-  /* 6. Hold to confirm: tahan butang untuk mengosongkan kalkulator */
-  $$('[data-hold]').forEach(btn => {
-    const ms = +btn.dataset.hold || 900, label = btn.querySelector('.hold-t'), text = label.textContent;
-    let timer = 0, startT = 0;
-    const cancel = () => {
-      if (!timer) return;
-      clearTimeout(timer); timer = 0; btn.classList.remove('holding');
-      if (performance.now() - startT < 250) { label.textContent = 'Tahan sehingga penuh'; setTimeout(() => label.textContent = text, 1400); }
-    };
-    const start = e => {
-      if (timer || btn.classList.contains('done')) return;
-      if (e.type === 'pointerdown') { if (e.button !== 0) return; btn.setPointerCapture(e.pointerId); }
-      startT = performance.now();
-      btn.style.setProperty('--hold', ms + 'ms');
-      btn.classList.add('holding');
-      timer = setTimeout(() => {
-        timer = 0; btn.classList.remove('holding'); btn.classList.add('done');
-        btn.dispatchEvent(new CustomEvent('confirm', { bubbles: true }));
-        label.textContent = btn.dataset.done || 'Selesai';
-        setTimeout(() => { btn.classList.remove('done'); label.textContent = text; }, 1600);
-      }, ms);
-    };
-    btn.addEventListener('pointerdown', start);
-    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => btn.addEventListener(t, cancel));
-    btn.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); start(e); } });
-    btn.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') cancel(); });
-    btn.addEventListener('contextmenu', e => e.preventDefault());
-    btn.addEventListener('click', e => e.preventDefault());
-  });
-
-  /* 7. Search expand: kotak carian katalog mengembang apabila digunakan */
+  /* 6. Search expand: kotak carian katalog mengembang apabila digunakan */
   const sx = document.querySelector('.sx'), sxIn = sx && sx.querySelector('input');
   if (sxIn) {
     const shortPh = sxIn.getAttribute('placeholder'), longPh = sxIn.dataset.ph || shortPh;

@@ -426,30 +426,19 @@ footer .fr{color:var(--color-on-dark-3);max-width:52ch}
 /* Velocity tilt */
 .mosaic img,.client .lg img,.kgrid .card .img img{transform:perspective(700px) rotateX(var(--tilt,0deg));transform-origin:50% 50%}
 
-/* Toggle squash */
+/* Toggle squash: butang dua pilihan, pil putih meluncur dan memampat */
 .outhead{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);flex-wrap:wrap}
-.tgl{display:inline-flex;align-items:center;gap:var(--space-2);min-height:44px;background:none;border:0;color:var(--color-on-dark-3);font-size:var(--text-xs);font-weight:700;padding:0;border-radius:var(--radius-pill)}
-.tgl-l{transition:color var(--dur-short)}
-.tgl[aria-checked="false"] .tgl-l:first-child,.tgl[aria-checked="true"] .tgl-l:last-child{color:var(--color-on-dark)}
-.tgl-t{position:relative;width:48px;height:28px;border-radius:var(--radius-pill);background:var(--color-glass-2);border:1px solid var(--color-glass-3);transition:background-color var(--dur-short)}
-.tgl[aria-checked="true"] .tgl-t{background:var(--color-red-fill);border-color:var(--color-red-fill)}
-.tgl-k{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--color-on-dark);box-shadow:0 1px 3px rgba(4,20,34,.35);translate:0 0;transition:translate 380ms var(--ease-out)}
-.tgl[aria-checked="true"] .tgl-k{translate:20px 0}
-.tgl.sq .tgl-k{animation:squash 380ms var(--ease-out)}
-.tgl:hover .tgl-t{border-color:var(--color-on-dark-2)}
-@keyframes squash{0%{scale:1 1}30%{scale:1.5 .76}65%{scale:.9 1.08}100%{scale:1 1}}
+.tgl{position:relative;isolation:isolate;display:inline-grid;grid-template-columns:1fr 1fr;padding:4px;min-height:44px;border-radius:var(--radius-pill);background:var(--color-glass-1);border:1px solid var(--color-glass-3);font-size:var(--text-sm);font-weight:700;color:var(--color-on-dark-2);transition:border-color var(--dur-micro)}
+.tgl:hover{border-color:var(--color-on-dark-2)}
+.tgl-l{display:flex;align-items:center;justify-content:center;padding:var(--space-2) var(--space-4);transition:color var(--dur-short) 60ms}
+.tgl[aria-checked="false"] .tgl-l:nth-of-type(2),.tgl[aria-checked="true"] .tgl-l:nth-of-type(3){color:var(--color-navy)}
+.tgl-k{position:absolute;z-index:-1;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:var(--radius-pill);background:var(--color-on-dark);box-shadow:0 2px 6px rgba(4,20,34,.3);translate:0 0;transition:translate 420ms var(--ease-out)}
+.tgl[aria-checked="true"] .tgl-k{translate:100% 0}
+.tgl.sq .tgl-k{animation:squash 420ms var(--ease-out)}
+@keyframes squash{0%{scale:1 1}30%{scale:1.18 .8}65%{scale:.96 1.05}100%{scale:1 1}}
 
-/* Hold to confirm */
-.hold{position:relative;overflow:hidden;isolation:isolate;justify-self:start;display:inline-flex;align-items:center;min-height:44px;padding:var(--space-2) var(--space-5);border-radius:var(--radius-pill);border:1px solid var(--color-field-edge);background:var(--color-surface);color:var(--color-muted);font-size:var(--text-sm);font-weight:700;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;transition:border-color var(--dur-micro),color var(--dur-micro),scale var(--dur-short) var(--ease-out)}
-.hold:hover{border-color:var(--color-ink);color:var(--color-ink)}
-.hold-fill{position:absolute;inset:0;z-index:-1;background:var(--color-red-soft);transform:scaleX(0);transform-origin:left;transition:transform 260ms var(--ease-out)}
-.hold.holding{scale:.97;border-color:var(--color-red-dark);color:var(--color-red-dark)}
-.hold.holding .hold-fill{transform:scaleX(1);transition:transform var(--hold,900ms) linear}
-.hold.done{border-color:var(--color-green);color:var(--color-green)}
-.hold.done .hold-fill{background:var(--color-green-soft);transform:scaleX(1);transition:none}
 @media (prefers-reduced-motion:reduce){
   .mosaic img,.client .lg img,.kgrid .card .img img{transform:none}
   .sk::after{animation:none}
-  .hold.holding .hold-fill{transition:transform var(--hold,900ms) linear!important}
 }
 @media print{.fab,.qr button,.save{display:none}.answer{display:block!important}.hero{min-height:0}}

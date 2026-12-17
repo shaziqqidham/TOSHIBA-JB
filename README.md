@@ -48,8 +48,7 @@ Dikongsi oleh `index.html` dan `katalog.html`. Semua kesan gerakan dimatikan jik
 
 | Kesan | Di mana |
 |---|---|
-| Toggle squash | Suis Sebulan / Setahun pada kalkulator |
-| Hold to confirm | Butang "Tahan untuk kosongkan" pada kalkulator |
+| Toggle squash | Butang Sebulan / Setahun pada kalkulator |
 | Magnetic button | Butang utama di hero, kalkulator, panel cabaran dan surat penutup (tetikus sahaja) |
 | Tap pill glide | Navigasi atas (ikut bahagian yang dibaca) dan penapis katalog |
 | Skeleton handoff | Gambar produk dan logo pelanggan semasa dimuat |
