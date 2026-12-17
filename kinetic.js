@@ -78,7 +78,13 @@
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(start);
 
   /* 2. Regang dan tebal mengikut tatal */
-  const vars = (el, w, g) => { el.style.setProperty('--kw', w.toFixed(1)); el.style.setProperty('--kg', g.toFixed(0)); };
+  /* Bundarkan dan tulis hanya bila nilai berubah: kurangkan kerja susun atur teks semasa tatal */
+  const vars = (el, w, g) => {
+    w = Math.round(w / 2) * 2; g = Math.round(g / 20) * 20;
+    if (el._kw === w && el._kg === g) return;
+    el._kw = w; el._kg = g;
+    el.style.setProperty('--kw', w); el.style.setProperty('--kg', g);
+  };
   let raf = 0;
   function update() {
     raf = 0;
@@ -93,8 +99,10 @@
         vars(el, lerp(HERO_W, 62, k), lerp(840, 260, k));
       } else {
         /* Bermula sempit dan nipis di bawah skrin, menjadi lebar dan tebal apabila sampai ke tengah */
+        if (el._done) return;   // sekali sampai, tajuk kekal lebar dan tebal
         const k = ease(clamp((vh - r.top) / (vh * 0.55), 0, 1));
         vars(el, lerp(60, 108, k), lerp(220, 820, k));
+        if (k >= 1) el._done = true;
       }
     });
   }

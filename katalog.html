@@ -1,18 +1,20 @@
 <!doctype html>
-<html lang="ms">
+<html lang="ms" class="fx dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Katalog Produk &amp; Penyelesaian | Toshiba Tec Malaysia, Johor Bahru</title>
 <meta name="description" content="Katalog lengkap pencetak, label dan tag aset, kaunter, paparan, perisian dan produk mengikut permintaan untuk agensi kerajaan, PBT dan GLC.">
 <link rel="canonical" href="https://shaziqqidham.github.io/TOSHIBA-JB/katalog.html">
-<meta name="theme-color" content="#0A3250">
+<meta name="theme-color" content="#05070A">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://shaziqqidham.github.io/TOSHIBA-JB/katalog.html">
 <meta property="og:title" content="Katalog Produk &amp; Penyelesaian | Toshiba Tec Malaysia">
 <meta property="og:description" content="Pencetak, label dan tag aset, kaunter, paparan, perisian dan produk mengikut permintaan.">
 <meta property="og:image" content="https://shaziqqidham.github.io/TOSHIBA-JB/og-image.png">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="glass.css">
+<link rel="stylesheet" href="dark.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -55,13 +57,13 @@
 
 <header class="khero"><div class="wrap">
   <a class="back" href="./"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>Kembali ke laman utama</a>
-  <h1>Katalog produk &amp; penyelesaian</h1>
+  <h1 data-kin="hero">Katalog produk &amp; penyelesaian</h1>
   <p>Produk Toshiba dengan brosur rasmi, produk mengikut permintaan, serta perisian dan perkhidmatan.</p>
   <div class="jump"><a href="#toshiba">Produk Toshiba (44)</a><a href="#permintaan">Mengikut permintaan</a><a href="#perisian">Perisian &amp; perkhidmatan</a></div>
 </div></header>
 
 <section id="toshiba"><div class="wrap">
-  <h2 class="h">Pencetak, label, kaunter dan paparan</h2>
+  <h2 class="h" data-kin="rise">Pencetak, label, kaunter dan paparan</h2>
   <p class="sub">Muat turun brosur rasmi atau minta sebut harga terus melalui WhatsApp.</p>
   <div class="filters" id="filters"></div>
   <div class="count" id="count"></div>
@@ -69,20 +71,20 @@
 </div></section>
 
 <section id="permintaan"><div class="wrap">
-  <h2 class="h">Produk yang dibekalkan mengikut spesifikasi agensi</h2>
+  <h2 class="h" data-kin="rise">Produk yang dibekalkan mengikut spesifikasi agensi</h2>
   <p class="sub">Tiada brosur tetap kerana setiap pemasangan berbeza. Beritahu kami keperluan anda dan kami sediakan cadangan serta sebut harga.</p>
   <div class="svcs" id="req"></div>
 </div></section>
 
 <section id="perisian"><div class="wrap">
-  <h2 class="h">Digitalkan cara pejabat anda bekerja</h2>
+  <h2 class="h" data-kin="rise">Digitalkan cara pejabat anda bekerja</h2>
   <p class="sub">Rekod digital, automasi, penjejakan aset dan sokongan IT.</p>
   <div class="soft" id="soft"></div>
 </div></section>
 
 <section><div class="wrap">
   <div class="ctaband">
-    <div><h2>Tidak pasti produk yang sesuai?</h2><p>Kami boleh melawat pejabat anda dan mencadangkan penyelesaian secara percuma.</p></div>
+    <div><h2 data-kin="rise">Tidak pasti produk yang sesuai?</h2><p>Kami boleh melawat pejabat anda dan mencadangkan penyelesaian secara percuma.</p></div>
     <a class="pill pill-wa js-wa" data-track="katalog-cta" href="#" target="_blank" rel="noopener"><svg class="i fill" aria-hidden="true"><use href="#i-wa"/></svg>Hubungi melalui WhatsApp</a>
   </div>
 </div></section>
@@ -95,6 +97,7 @@
 <a class="fab js-wa" data-track="katalog-terapung" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="i fill" aria-hidden="true"><use href="#i-wa"/></svg></a>
 
 <script src="motion.js" defer></script>
+<script src="kinetic.js" defer></script>
 <script>
 const CONFIG = {
   name:   "A. Shaziq Idham",

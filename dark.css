@@ -14,15 +14,15 @@ html.dark{
   --shadow-1:0 14px 36px rgba(0,0,0,.5);
   --tile:linear-gradient(180deg,#F5F7FA,#E2E7EE);
 }
-.dark body{background:
-  radial-gradient(60vw 50vh at 100% 0%,rgba(228,37,38,.13),transparent 70%) fixed,
-  radial-gradient(55vw 50vh at 0% 100%,rgba(120,170,225,.10),transparent 70%) fixed,
-  var(--color-paper)}
+/* Cahaya latar sebagai lapisan tetap sendiri: tidak dilukis semula semasa tatal */
+.dark body{background:var(--color-paper)}
+.dark body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;will-change:transform;background:
+  radial-gradient(60vw 50vh at 100% 0%,rgba(228,37,38,.13),transparent 70%),
+  radial-gradient(55vw 50vh at 0% 100%,rgba(120,170,225,.10),transparent 70%)}
 .dark :focus-visible{outline-color:var(--color-on-dark)}
 
-/* Kaca: kad dan panel */
-.dark .pain,.dark .answer,.dark .card,.dark .calc .in,.dark .pill-line,.dark .proof{-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3)}
-.dark .pain,.dark .answer,.dark .calc .in{box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+/* Kaca: kad dan panel. Tiada backdrop-filter (berat semasa tatal); rupa kaca daripada lapisan lut sinar dan sorotan tepi */
+.dark .pain,.dark .answer,.dark .calc .in,.dark .card{background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.025) 55%,rgba(255,255,255,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
 .dark .pain:hover{border-color:var(--color-red);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0 24px rgba(228,37,38,.18)}
 .dark .pain.on{box-shadow:0 0 0 2px var(--color-red) inset,0 0 30px rgba(228,37,38,.28)}
 
@@ -57,3 +57,24 @@ html.dark{
 /* Tajuk bahagian kinetik */
 .dark .h.kin{line-height:1.02}
 .dark .stage .h::before{color:var(--neon);text-shadow:0 0 14px var(--neon-glow)}
+
+/* ---------- Halaman katalog ---------- */
+.dark .khero{position:relative;overflow:hidden;background:
+  radial-gradient(55% 60% at 88% 10%,rgba(228,37,38,.28),transparent 70%),
+  radial-gradient(45% 50% at 4% 96%,rgba(120,170,225,.14),transparent 70%),
+  var(--obsidian)}
+.dark .khero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 70% 80% at 30% 40%,#000 20%,transparent 80%);mask-image:radial-gradient(ellipse 70% 80% at 30% 40%,#000 20%,transparent 80%)}
+.dark .khero .wrap{position:relative}
+.dark .khero h1.kin{text-transform:uppercase;line-height:.95;max-width:100%;overflow-wrap:normal;word-break:keep-all}
+.dark .fchip:hover{border-color:var(--color-on-dark-2);color:var(--color-on-dark)}
+.dark .filters .glide{background:var(--color-on-dark);box-shadow:0 0 18px rgba(255,255,255,.18)}
+.dark .filters.has-glide .fchip.on{color:#05070A}
+.dark .card .badge{background:#fff;color:#18212C;border-color:rgba(0,0,0,.08)}
+.dark .abtn:hover{border-color:var(--color-on-dark-2)}
+.dark .ctaband{position:relative;isolation:isolate;background:
+  linear-gradient(160deg,rgba(255,255,255,.10),transparent 45%),
+  radial-gradient(60% 90% at 100% 0%,rgba(228,37,38,.26),transparent 70%),
+  var(--obsidian-2);box-shadow:inset 0 1px 0 var(--glass-hi),0 24px 70px rgba(0,0,0,.5)}
+.dark .ctaband::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--chrome);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
