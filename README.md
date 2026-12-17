@@ -55,13 +55,12 @@ Dikongsi oleh `index.html` dan `katalog.html`. Semua kesan gerakan dimatikan jik
 | Search expand | Kotak carian katalog (tekan `/` untuk terus mencari) |
 | Velocity tilt | Gambar produk dan logo condong mengikut kelajuan tatal |
 
-## Pratonton: Liquid Glass + Kinetic Type
+## Liquid Glass + Kinetic Type
 
-`preview.html` ialah salinan `index.html` dengan dua lapisan tambahan:
+Halaman utama menggunakan mod gelap penuh (`<html class="fx dark">`):
 
-- `glass.css`: latar obsidian, panel kaca kabur dengan tepi krom dan aksen merah neon. Hanya pada hero, panel hasil kalkulator, surat penutup dan kaki halaman.
-- `kinetic.js`: tajuk hero dan tajuk surat menggunakan fon Anybody (`fonts/anybody-latin-wdth-normal.woff2`, OFL). Huruf berselerak lalu tersusun apabila muncul, dan lebar serta ketebalannya berubah mengikut tatal.
+- `glass.css`: latar obsidian, panel kaca kabur dengan tepi krom dan aksen merah neon pada hero, panel hasil kalkulator, surat penutup dan kaki halaman.
+- `dark.css`: menukar token warna supaya seluruh halaman gelap; kad dan panel menjadi kaca. Gambar produk dan logo pelanggan kekal di atas jubin cerah.
+- `kinetic.js`: tajuk bertanda `data-kin` menggunakan fon Anybody (`fonts/anybody-latin-wdth-normal.woff2`, OFL). Huruf berselerak lalu tersusun apabila muncul, dan lebar serta ketebalannya berubah mengikut tatal.
 
-`preview-full.html` pula menggelapkan seluruh halaman (`dark.css`): semua bahagian obsidian dan kaca, dan semua tajuk bahagian kinetik.
-
-Kedua-dua halaman ini `noindex` dan tiada dalam `sitemap.xml`. Selepas mengubah `index.html`, jana semula dengan `python3 tools/build-preview.py`.
+Untuk kembali ke rupa cerah, buang kelas `fx dark` dan tiga pautan `glass.css`, `dark.css`, `kinetic.js` daripada `index.html`.
