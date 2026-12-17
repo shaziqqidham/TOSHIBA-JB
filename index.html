@@ -134,9 +134,12 @@
       </div>
       <label>Kos bulanan semasa (RM)<small>Termasuk sewaan, toner, kertas dan penyelenggaraan</small><input id="cCost" type="text" inputmode="decimal" autocomplete="off" value="3,000"></label>
       <p class="calc-msg" id="cMsg" role="status" aria-live="polite"></p>
+      <button type="button" class="hold" id="cReset" data-hold="900" data-done="Dikosongkan" aria-describedby="cResetHint"><span class="hold-fill" aria-hidden="true"></span><span class="hold-t">Tahan untuk kosongkan</span></button>
+      <span class="vh" id="cResetHint">Tekan dan tahan butang ini selama satu saat untuk mengosongkan semua angka.</span>
     </div>
     <div class="out">
-      <div class="lab">Anggaran kos setahun</div>
+      <div class="outhead"><div class="lab" id="cLab">Anggaran kos setahun</div>
+        <button type="button" class="tgl" id="cPeriod" role="switch" aria-checked="true" aria-label="Papar kos setahun"><span class="tgl-l" aria-hidden="true">Sebulan</span><span class="tgl-t" aria-hidden="true"><span class="tgl-k"></span></span><span class="tgl-l" aria-hidden="true">Setahun</span></button></div>
       <div class="big" id="cYear">RM 0</div>
       <div class="row">
         <div><b id="cPerPage">RM 0.00</b><span>purata kos setiap muka surat<br>(hitam putih &amp; berwarna digabungkan)</span></div>
@@ -218,6 +221,7 @@
 <a class="fab js-wa" data-track="butang-terapung" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="i fill" aria-hidden="true"><use href="#i-wa"/></svg></a>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script src="motion.js" defer></script>
 <script>
 /* ============ EDIT BUTIRAN ANDA DI SINI ============ */
 const CONFIG = {
@@ -364,6 +368,7 @@ document.querySelectorAll('.pain').forEach(b=>b.addEventListener('click',()=>{sh
 const rm=n=>"RM "+Math.round(n).toLocaleString("en-MY");
 const num=v=>{const t=String(v).replace(/[^0-9.]/g,'');return t===''||isNaN(+t)?null:+t;};
 const CALC=['#cMach','#cMono','#cColour','#cCost'];
+let perYear=true;
 function calc(){
   const vals=CALC.map(s=>num($(s).value)), send=$('#cSend');
   if(vals.some(v=>v===null)){
@@ -374,11 +379,13 @@ function calc(){
   $('#cMsg').textContent=""; send.removeAttribute('aria-disabled');
   const [m,bw,col,c]=vals;
   const p=bw+col;
-  $('#cYear').textContent=rm(c*12);
+  $('#cYear').textContent=rm(perYear?c*12:c);
   $('#cPerPage').textContent=p?"RM "+(c/p).toFixed(3):"–";
   $('#cPerMach').textContent=m?rm(c/m):"–";
   $('#cSend').href=wa("Salam "+first+", ini anggaran kos cetakan pejabat kami:\n- Bilangan mesin: "+m+"\n- Cetakan hitam putih sebulan: "+bw.toLocaleString("en-MY")+" muka surat\n- Cetakan berwarna sebulan: "+col.toLocaleString("en-MY")+" muka surat\n- Kos sebulan: "+rm(c)+"\n- Anggaran setahun: "+rm(c*12)+"\n\nBoleh kira kos ini dengan kadar Toshiba?");
 }
+$('#cPeriod').addEventListener('period',e=>{perYear=e.detail==='year';$('#cLab').textContent=perYear?"Anggaran kos setahun":"Kos sebulan";calc();});
+$('#cReset').addEventListener('confirm',()=>{CALC.forEach(s=>$(s).value="");calc();$('#cMach').focus();});
 CALC.forEach(s=>{const el=$(s);el.addEventListener('input',calc);el.addEventListener('blur',()=>{const v=num(el.value);if(v!==null)el.value=v.toLocaleString('en-MY');});}); calc();
 
 /* ============ SIMPAN KE TELEFON (vCard) ============ */

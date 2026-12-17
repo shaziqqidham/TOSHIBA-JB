@@ -41,3 +41,17 @@ The pages follow one shared stylesheet, `styles.css`, redesigned with the Hallma
 - Every colour and size is a token at the top of `styles.css` (Toshiba red `#E42526`, navy `#0A3250`). Change a token there instead of writing new colours.
 - The Fira Sans font is stored in `fonts/` (SIL Open Font License), so the site no longer loads Google Fonts.
 - The main page tells the buying journey in four numbered stages: the problem, the range, the cost and the purchase. It ends with a letter from the account manager.
+
+## Interaksi mikro (`motion.js`)
+
+Dikongsi oleh `index.html` dan `katalog.html`. Semua kesan gerakan dimatikan jika pelawat memilih "kurangkan gerakan" dalam tetapan peranti.
+
+| Kesan | Di mana |
+|---|---|
+| Toggle squash | Suis Sebulan / Setahun pada kalkulator |
+| Hold to confirm | Butang "Tahan untuk kosongkan" pada kalkulator |
+| Magnetic button | Butang utama di hero, kalkulator, panel cabaran dan surat penutup (tetikus sahaja) |
+| Tap pill glide | Navigasi atas (ikut bahagian yang dibaca) dan penapis katalog |
+| Skeleton handoff | Gambar produk dan logo pelanggan semasa dimuat |
+| Search expand | Kotak carian katalog (tekan `/` untuk terus mencari) |
+| Velocity tilt | Gambar produk dan logo condong mengikut kelajuan tatal |
