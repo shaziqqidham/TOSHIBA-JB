@@ -54,3 +54,12 @@ Dikongsi oleh `index.html` dan `katalog.html`. Semua kesan gerakan dimatikan jik
 | Skeleton handoff | Gambar produk dan logo pelanggan semasa dimuat |
 | Search expand | Kotak carian katalog (tekan `/` untuk terus mencari) |
 | Velocity tilt | Gambar produk dan logo condong mengikut kelajuan tatal |
+
+## Pratonton: Liquid Glass + Kinetic Type
+
+`preview.html` ialah salinan `index.html` dengan dua lapisan tambahan:
+
+- `glass.css`: latar obsidian, panel kaca kabur dengan tepi krom dan aksen merah neon. Hanya pada hero, panel hasil kalkulator, surat penutup dan kaki halaman.
+- `kinetic.js`: tajuk hero dan tajuk surat menggunakan fon Anybody (`fonts/anybody-latin-wdth-normal.woff2`, OFL). Huruf berselerak lalu tersusun apabila muncul, dan lebar serta ketebalannya berubah mengikut tatal.
+
+Halaman ini `noindex` dan tiada dalam `sitemap.xml`. Selepas mengubah `index.html`, jana semula dengan `python3 tools/build-preview.py`.
