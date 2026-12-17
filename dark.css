@@ -1,0 +1,59 @@
+/* ============ MOD GELAP PENUH (pratonton) ============
+   Dimuat selepas styles.css dan glass.css pada preview-full.html (html.fx.dark).
+   Token warna ditukar ke obsidian; kad dan panel menjadi kaca kabur.
+   Gambar produk dan logo pelanggan kekal di atas jubin cerah supaya jelas. */
+html.dark{
+  color-scheme:dark;
+  --color-ink:#EEF2F7; --color-muted:#A3ADBA;
+  --color-rule:rgba(255,255,255,.09); --color-rule-strong:rgba(255,255,255,.16); --color-field-edge:rgba(255,255,255,.30);
+  --color-paper:#05070A; --color-surface:rgba(255,255,255,.045); --color-surface-2:rgba(255,255,255,.07); --color-surface-3:rgba(255,255,255,.11);
+  --color-blue-soft:rgba(140,185,235,.14); --color-red-soft:rgba(228,37,38,.15); --color-green:#4ADE80; --color-green-soft:rgba(74,222,128,.14);
+  --color-red-dark:#FF6B6B;
+  --color-header:rgba(6,9,13,.72);
+  --color-focus:#F7F9FC;
+  --shadow-1:0 14px 36px rgba(0,0,0,.5);
+  --tile:linear-gradient(180deg,#F5F7FA,#E2E7EE);
+}
+.dark body{background:
+  radial-gradient(60vw 50vh at 100% 0%,rgba(228,37,38,.13),transparent 70%) fixed,
+  radial-gradient(55vw 50vh at 0% 100%,rgba(120,170,225,.10),transparent 70%) fixed,
+  var(--color-paper)}
+.dark :focus-visible{outline-color:var(--color-on-dark)}
+
+/* Kaca: kad dan panel */
+.dark .pain,.dark .answer,.dark .card,.dark .calc .in,.dark .pill-line,.dark .proof{-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3)}
+.dark .pain,.dark .answer,.dark .calc .in{box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.dark .pain:hover{border-color:var(--color-red);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0 24px rgba(228,37,38,.18)}
+.dark .pain.on{box-shadow:0 0 0 2px var(--color-red) inset,0 0 30px rgba(228,37,38,.28)}
+
+/* Kepala halaman */
+.dark .top{border-bottom-color:var(--color-rule)}
+.dark .nav a:hover,.dark .nav a.on,.dark .nav.has-glide a:hover{color:var(--color-on-dark)}
+.dark .nav a:hover{background:var(--color-surface-2)}
+
+/* Butang */
+.dark .pill-red:hover{background:#B81C1D}
+.dark .pill-red{box-shadow:0 0 18px rgba(255,59,60,.35)}
+.dark .pill-line:hover{border-color:var(--color-on-dark-2);background:var(--color-surface-2)}
+
+/* Panel jawapan cabaran */
+.dark .before{background:rgba(0,0,0,.35)}
+
+/* Jubin cerah untuk gambar produk dan logo */
+.dark .card .img,.dark .mosaic figure{background:var(--tile)}
+.dark .card .img .ico{background:#fff;color:var(--color-navy)}
+.dark .mosaic figcaption{color:#46505D}
+.dark .svc .si{color:#9CC3EE}
+.dark .client .lg{background:#fff;border-radius:12px;padding:var(--space-3)}
+.dark .client.dark .lg{background:var(--color-navy)}
+.dark .clients{border-color:var(--color-rule)}
+.dark .trust-t b span{color:#B81C1D}
+
+/* Kalkulator */
+.dark .calc input{background:rgba(255,255,255,.06)}
+.dark .calc input:hover{border-color:var(--color-on-dark-2)}
+.dark .calc .in{border-color:var(--color-rule)}
+
+/* Tajuk bahagian kinetik */
+.dark .h.kin{line-height:1.02}
+.dark .stage .h::before{color:var(--neon);text-shadow:0 0 14px var(--neon-glow)}

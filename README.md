@@ -62,4 +62,6 @@ Dikongsi oleh `index.html` dan `katalog.html`. Semua kesan gerakan dimatikan jik
 - `glass.css`: latar obsidian, panel kaca kabur dengan tepi krom dan aksen merah neon. Hanya pada hero, panel hasil kalkulator, surat penutup dan kaki halaman.
 - `kinetic.js`: tajuk hero dan tajuk surat menggunakan fon Anybody (`fonts/anybody-latin-wdth-normal.woff2`, OFL). Huruf berselerak lalu tersusun apabila muncul, dan lebar serta ketebalannya berubah mengikut tatal.
 
-Halaman ini `noindex` dan tiada dalam `sitemap.xml`. Selepas mengubah `index.html`, jana semula dengan `python3 tools/build-preview.py`.
+`preview-full.html` pula menggelapkan seluruh halaman (`dark.css`): semua bahagian obsidian dan kaca, dan semua tajuk bahagian kinetik.
+
+Kedua-dua halaman ini `noindex` dan tiada dalam `sitemap.xml`. Selepas mengubah `index.html`, jana semula dengan `python3 tools/build-preview.py`.
