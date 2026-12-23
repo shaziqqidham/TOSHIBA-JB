@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ms" class="fx dark">
+<html lang="ms" class="fx">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,8 @@
 <meta name="description" content="Kurangkan kos cetakan, digitalkan fail, permudah audit aset dan lindungi dokumen rasmi. Penyelesaian pejabat untuk agensi kerajaan, PBT, hospital, yayasan, badan berkanun dan GLC.">
 <link rel="canonical" href="https://shaziqqidham.github.io/TOSHIBA-JB/">
 <meta name="google-site-verification" content="ZlXn8YRSBsL0NJJEzXcjGfrF1143BIiT71KTPjucsoo">
-<meta name="theme-color" content="#05070A">
+<meta name="theme-color" content="#0A3250">
+<script>(function(d){var t;try{t=new URLSearchParams(location.search).get('tema');if(t==='gelap'||t==='cerah')localStorage.setItem('tema',t);else t=localStorage.getItem('tema')}catch(e){}if(t==='gelap')d.classList.add('dark')})(document.documentElement)</script>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://shaziqqidham.github.io/TOSHIBA-JB/">
 <meta property="og:title" content="Kurang kertas. Kurang kos. Lebih selamat. | Toshiba Tec Malaysia">
@@ -22,12 +23,18 @@
   "address":{"@type":"PostalAddress","streetAddress":"Jalan Mutiara Emas 2/4, Taman Mount Austin","addressLocality":"Johor Bahru","postalCode":"81100","addressRegion":"Johor","addressCountry":"MY"}},
  "areaServed":"Johor","knowsAbout":["Pencetak pejabat","Sistem pengurusan cetakan","Label dan tag aset","Paparan digital","Kiosk"]}
 </script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="glass.css">
-<link rel="stylesheet" href="dark.css">
+<link rel="stylesheet" href="glass.css" media="screen">
+<link rel="stylesheet" href="dark.css" media="screen">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect width="16" height="11" x="4" y="4" rx="2"/><path d="M2 19h20"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></symbol>
@@ -60,8 +67,9 @@
 </svg>
 
 <div class="top" id="top"><div class="wrap">
-  <a class="brand" href="#" aria-label="Toshiba Tec Malaysia, laman utama"><img src="images/toshiba-logo.svg" onerror="this.onerror=null;this.src='https://www.toshibatec.com.my/wp-content/uploads/2025/04/logo-toshiba.svg'" alt="Toshiba"><span class="bt"><b>Toshiba Tec Malaysia</b><small>Cawangan Johor Bahru</small></span></a>
+  <a class="brand" href="#" aria-label="Toshiba Tec Malaysia Cawangan Johor Bahru, laman utama"><img src="images/toshiba-logo.svg" onerror="this.onerror=null;this.src='https://www.toshibatec.com.my/wp-content/uploads/2025/04/logo-toshiba.svg'" alt="Toshiba"><span class="bt"><b>Toshiba Tec Malaysia</b><small>Cawangan Johor Bahru</small></span></a>
   <nav class="nav" aria-label="Navigasi"><a href="#masalah">Cabaran</a><a href="#produk">Produk</a><a href="#kira">Kalkulator</a><a href="#pelanggan">Pelanggan</a><a href="#hubungi">Hubungi</a></nav>
+  <button class="tema" id="tema" type="button" aria-pressed="false" aria-label="Mod gelap"><svg class="i moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="i sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
   <a class="pill pill-wa js-wa" data-track="header" href="#" target="_blank" rel="noopener"><svg class="i fill" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
 </div></div>
 
@@ -83,11 +91,11 @@
   <div class="trust">
     <p class="trust-t"><b>Pembekal berdaftar MOF <span data-cfg="mof">357-00037495</span></b><span class="tag">Untuk jabatan kerajaan, PBT, hospital, yayasan, badan berkanun dan GLC</span></p>
     <ul class="trust-logos" aria-label="Antara pelanggan kami">
-      <li><img src="logos/mbjb.png" alt="Majlis Bandaraya Johor Bahru" width="120" height="48"></li>
-      <li><img src="logos/kpj-johor-specialist.png" alt="KPJ Johor Specialist Hospital" width="120" height="48"></li>
-      <li><img src="logos/skm.png" alt="Suruhanjaya Koperasi Malaysia" width="120" height="48"></li>
-      <li><img src="logos/motac.png" alt="Kementerian Pelancongan, Seni dan Budaya" width="120" height="48"></li>
-      <li><img src="logos/muzium-diraja-abu-bakar.png" alt="Muzium Diraja Abu Bakar" width="120" height="48"></li>
+      <li><img src="logos/mbjb.webp" alt="Majlis Bandaraya Johor Bahru" width="120" height="48"></li>
+      <li><img src="logos/kpj-johor-specialist.webp" alt="KPJ Johor Specialist Hospital" width="120" height="48"></li>
+      <li><img src="logos/skm.webp" alt="Suruhanjaya Koperasi Malaysia" width="120" height="48"></li>
+      <li><img src="logos/motac.webp" alt="Kementerian Pelancongan, Seni dan Budaya" width="120" height="48"></li>
+      <li><img src="logos/muzium-diraja-abu-bakar.webp" alt="Muzium Diraja Abu Bakar" width="120" height="48"></li>
     </ul>
   </div>
 </div></header>
@@ -97,9 +105,10 @@
 <section class="stage" id="masalah"><div class="wrap">
   <div class="head">
     <h2 class="h" data-kin="rise">Apakah cabaran utama pejabat anda?</h2>
-    <p class="sub">Pilih satu untuk melihat penyelesaian yang dicadangkan.</p>
+    <p class="sub screen-only">Pilih satu untuk melihat penyelesaian yang dicadangkan.</p>
   </div>
   <div class="pains" id="pains"></div>
+  <div class="print-only" id="pCabaran"></div>
   <div class="answer" id="answer" tabindex="-1" aria-live="polite"></div>
 </div></section>
 
@@ -107,7 +116,7 @@
 <section class="stage" id="produk"><div class="wrap range">
   <div class="range-side">
     <h2 class="h" data-kin="rise">Satu vendor untuk keperluan pejabat anda</h2>
-    <p class="sub">Selain mesin fotostat, kami membekalkan papan tanda digital, kios, sistem audio, CCTV dan sistem kehadiran. Tekan mana-mana produk untuk sebut harga melalui WhatsApp.</p>
+    <p class="sub screen-only">Selain mesin fotostat, kami membekalkan papan tanda digital, kios, sistem audio, CCTV dan sistem kehadiran. Tekan mana-mana produk untuk sebut harga melalui WhatsApp.</p>
     <div class="mosaic">
       <figure><img src="images/products/p3.webp" onerror="this.onerror=null;this.src='https://www.toshibatec.com.my/wp-content/uploads/2025/07/p3.webp'" alt="Mesin pelbagai fungsi Toshiba e-STUDIO" loading="lazy"><figcaption>Mesin fotostat</figcaption></figure>
       <figure><img src="images/products/pro-x-hybrid-kiosk.webp" onerror="this.onerror=null;this.src='https://www.toshibatec.com.my/wp-content/uploads/2025/08/Pro-X-Hybrid-Kiosk.webp'" alt="Kios layan diri Toshiba Pro-X Hybrid" loading="lazy"><figcaption>Kios layan diri</figcaption></figure>
@@ -216,11 +225,15 @@
 <footer><div class="wrap">
   <div class="fl"><span>© Toshiba Tec Malaysia Sdn. Bhd.</span><span>Disediakan oleh <span data-cfg="name"></span></span></div>
   <span class="fr">Spesifikasi dan brosur diperoleh daripada toshibatec.com.my dan tertakluk kepada perubahan.</span>
+  <div class="fnav"><a href="privasi.html">Notis privasi</a><button type="button" class="js-print"><svg class="i" aria-hidden="true"><use href="#i-printer"/></svg>Cetak atau simpan PDF</button><span>Lawatan dikira tanpa kuki.</span></div>
+  <p class="print-only">Versi dalam talian: https://shaziqqidham.github.io/TOSHIBA-JB/</p>
 </div></footer>
 
 <a class="fab js-wa" data-track="butang-terapung" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="i fill" aria-hidden="true"><use href="#i-wa"/></svg></a>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script src="vendor/qrcode.min.js" defer></script>
+<script src="keperluan.js"></script>
+<script src="site.js" defer></script>
 <script src="motion.js" defer></script>
 <script src="kinetic.js" defer></script>
 <script>
@@ -238,18 +251,18 @@ const CONFIG = {
 };
 
 /* ============ AGENSI (dinding logo) ============
-   Hanya agensi yang ada "logo" akan dipapar. Untuk tambah: letak fail logo dalam folder "logos/" dan tulis logo:"logos/namafail.png" */
+   Hanya agensi yang ada "logo" akan dipapar. Untuk tambah: letak fail logo dalam folder "logos/" dan tulis logo:"logos/namafail.webp" */
 const CLIENTS = [
-  {n:"Majlis Bandaraya Johor Bahru", logo:"logos/mbjb.png", remote:"https://www.mbjb.gov.my/sites/default/files/2022-06/logo_mbjb%402x.png"},
-  {n:"Universiti Teknologi Malaysia", logo:"https://www.utm.my/wp-content/uploads/2022/10/LOGO-UTM.png"},
-  {n:"Yayasan Pelajaran Johor",      logo:"https://www.ypj.gov.my/assets/images/logo-ypj.png"},
-  {n:"YPJ Plantations",               logo:"logos/ypj-plantations.png"},
-  {n:"KPJ Johor Specialist Hospital", logo:"logos/kpj-johor-specialist.png"},
-  {n:"Suruhanjaya Koperasi Malaysia",logo:"logos/skm.png"},
-  {n:"Kementerian Pelancongan, Seni dan Budaya", logo:"logos/motac.png"},
-  {n:"Muzium Diraja Abu Bakar",       logo:"logos/muzium-diraja-abu-bakar.png"},
-  {n:"Jabatan Kerja Raya",            logo:"logos/jkr.png", remote:"https://www.jkr.gov.my/sites/default/files/jkr_1_0.png"},
-  {n:"Universiti Kuala Lumpur",       logo:"logos/unikl.png", remote:"https://www.unikl.edu.my/wp-content/uploads/2025/11/UniKL-White-ori.webp", dark:true},
+  {n:"Majlis Bandaraya Johor Bahru", logo:"logos/mbjb.webp"},
+  {n:"Universiti Teknologi Malaysia", logo:"logos/utm.webp"},
+  {n:"Yayasan Pelajaran Johor",      logo:"logos/ypj.webp"},
+  {n:"YPJ Plantations",               logo:"logos/ypj-plantations.webp"},
+  {n:"KPJ Johor Specialist Hospital", logo:"logos/kpj-johor-specialist.webp"},
+  {n:"Suruhanjaya Koperasi Malaysia",logo:"logos/skm.webp"},
+  {n:"Kementerian Pelancongan, Seni dan Budaya", logo:"logos/motac.webp"},
+  {n:"Muzium Diraja Abu Bakar",       logo:"logos/muzium-diraja-abu-bakar.webp"},
+  {n:"Jabatan Kerja Raya",            logo:"logos/jkr.webp"},
+  {n:"Universiti Kuala Lumpur",       logo:"logos/unikl.webp", navy:true},
   // Belum ada logo, tidak dipapar:
   {n:"Desa Bina Diri Mersing"},
   {n:"Jabatan Tenaga Kerja"}
@@ -288,14 +301,16 @@ const SERVICES = [
   {ic:"monitor",  n:"Digital signage",           d:"Paparan notis, iklan dan maklumat"},
   {ic:"led",      n:"LED board & videowall",     d:"Dalam dan luar bangunan"},
   {ic:"kiosk",    n:"Kios layan diri",           d:"Bayaran, pendaftaran dan giliran"},
-  {ic:"board",    n:"Paparan interaktif",        d:"Bilik mesyuarat dan latihan"},
+  {ic:"board",    n:"Papan pintar interaktif",   d:"Bilik mesyuarat, latihan dan kelas"},
   {ic:"speaker",  n:"Sistem audio & PA",         d:"Dewan, bilik mesyuarat dan pengumuman"},
   {ic:"cctv",     n:"CCTV",                      d:"Pemantauan premis dan bilik rekod"},
   {ic:"handset",  n:"Telefon IP (VoIP)",         d:"Talian pejabat dan antara cawangan"},
+  {ic:"laptop",   n:"Komputer riba & peralatan ICT", d:"Untuk pegawai dan bilik latihan"},
   {ic:"clock",    n:"Sistem kehadiran",          d:"Rekod kehadiran staf secara automatik"},
   {ic:"shredder", n:"Penghancur kertas",         d:"Saiz pejabat hingga industri"},
   {ic:"tag",      n:"Pencetak label & tag aset", d:"Kod bar dan RFID"},
-  {ic:"folder",   n:"Perisian pejabat",          d:"Dokumen, aset, HR dan aliran kerja"}
+  {ic:"folder",   n:"Perisian pejabat",          d:"Dokumen, aset, HR dan aliran kerja"},
+  {ic:"wrench",   n:"Perkhidmatan IT terurus",   d:"Pemantauan dan sokongan IT oleh pasukan kami"}
 ];
 
 /* ============ MASALAH ============ */
@@ -336,16 +351,18 @@ document.querySelectorAll('.js-wa').forEach(a=>a.href=wa("Salam "+first+", saya 
 document.querySelectorAll('.js-mail').forEach(a=>a.href="mailto:"+CONFIG.email+"?subject="+encodeURIComponent("Pertanyaan: Penyelesaian Toshiba"));
 document.querySelectorAll('.js-tel').forEach(a=>a.href="tel:+"+CONFIG.wa);
 
-$('#clients').innerHTML=CLIENTS.filter(c=>c.logo).map(c=>`<div class="client${c.dark?' dark':''}"><div class="lg"><img src="${c.logo}" alt="${esc(c.n)}" loading="lazy" ${c.remote?`data-remote="${c.remote}"`:''} onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote')}else{this.closest('.client').remove()}"></div><span>${esc(c.n)}</span></div>`).join("");
+$('#clients').innerHTML=CLIENTS.filter(c=>c.logo).map(c=>`<div class="client${c.navy?' navy':''}"><div class="lg"><img src="${c.logo}" alt="${esc(c.n)}" decoding="async" onerror="this.closest('.client').remove()"></div><span>${esc(c.n)}</span></div>`).join("");
 
 function card(k){
   const p=PROD[k];
-  const media=p.img?`<div class="img${p.photo?' photo':''}"><img loading="lazy" src="${p.local||IMG(p.img)}" data-remote="${U+p.img}" alt="${esc(p.n)}" onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote')}else{this.outerHTML='<span class=ico>${ic('printer').replace(/"/g,"&quot;")}</span>'}"></div>`:`<div class="img"><span class="ico">${ic(p.ico)}</span></div>`;
+  const media=p.img?`<div class="img${p.photo?' photo':''}"><img loading="lazy" src="${p.local||IMG(p.img)}" data-remote="${U+p.img}" alt="${esc(p.n)}" onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote')}else{this.outerHTML='<span class=ico>${ic('printer').replace(/"/g,"&quot;")}</span>'}"></div>`:`<div class="img ic"><span class="ico">${ic(p.ico)}</span></div>`;
   const link=p.pdf?`<a href="${U+p.pdf}" target="_blank" rel="noopener">${ic('file')}Brosur rasmi</a>`:p.link?`<a href="${p.link}" target="_blank" rel="noopener">Maklumat lanjut ${ic('arrow')}</a>`:`<a href="${wa("Salam "+first+", boleh kongsikan maklumat dan brosur "+p.n+"?")}" data-track="maklumat-${k}" target="_blank" rel="noopener">${ic('wa','fill')}Dapatkan maklumat</a>`;
   return `<div class="card">${media}<div class="body"><span class="role">${esc(p.role)}</span><h4 class="ct">${esc(p.n)}</h4><p>${esc(p.d)}</p><div class="lnk">${link}</div></div></div>`;
 }
-$('#svcs').innerHTML=SERVICES.map((s,i)=>`<a class="svc" href="${wa("Salam "+first+", saya berminat dengan "+s.n+". Boleh kongsikan maklumat dan sebut harga?")}" data-track="produk-${s.ic}" target="_blank" rel="noopener"><span class="si">${ic(s.ic)}</span><span><b>${esc(s.n)}</b><small>${esc(s.d)}</small><span class="ask">${ic('wa','fill')}Minta sebut harga</span></span></a>`).join("");
+$('#svcs').innerHTML=SERVICES.map((s,i)=>`<a class="svc" href="${wa("Salam "+first+", saya berminat dengan "+s.n+". Boleh kongsikan maklumat dan sebut harga?"+isiKeperluan(s.ic))}" data-track="produk-${s.ic}" target="_blank" rel="noopener"><span class="si">${ic(s.ic)}</span><span><b>${esc(s.n)}</b><small>${esc(s.d)}</small><span class="ask">${ic('wa','fill')}Minta sebut harga</span></span></a>`).join("");
 $('#pains').innerHTML=PAINS.map(p=>`<button class="pain" type="button" data-id="${p.id}" aria-expanded="false" aria-controls="answer"><span class="ico">${ic(p.ico)}</span><h3>${esc(p.t)}</h3><span class="go">Lihat penyelesaian</span></button>`).join("");
+/* Jadual ringkas untuk cetakan: semua cabaran, bukan hanya yang dipilih di skrin */
+$('#pCabaran').innerHTML=`<table class="ptable"><thead><tr><th>Cabaran</th><th>Manfaat kepada pejabat anda</th><th>Penyelesaian yang dicadangkan</th></tr></thead><tbody>${PAINS.map(p=>`<tr><td><b>${esc(p.t)}</b></td><td>${p.after.map(esc).join("; ")}</td><td>${p.p.map(k=>esc(PROD[k].n)).join("; ")}</td></tr>`).join("")}</tbody></table>`;
 const phone=matchMedia('(max-width:640px)');
 function show(id,btn){
   const p=PAINS.find(x=>x.id===id), ans=$('#answer');
@@ -398,7 +415,8 @@ $('#saveContact').addEventListener('click',()=>{
 /* ============ KOD QR ============ */
 window.addEventListener('load',()=>{
   if(!window.QRCode){$('.qr').remove();return;}
-  new QRCode($('#qrbox'),{text:location.origin+location.pathname,width:256,height:256,colorDark:getComputedStyle(document.documentElement).getPropertyValue("--color-navy").trim(),colorLight:getComputedStyle(document.documentElement).getPropertyValue("--color-surface").trim(),correctLevel:QRCode.CorrectLevel.M});
+  new QRCode($('#qrbox'),{text:location.origin+location.pathname,width:256,height:256,colorDark:"#0A3250",colorLight:"#FFFFFF",correctLevel:QRCode.CorrectLevel.M});
+  document.querySelectorAll('#qrbox img').forEach(i=>i.alt="");
 });
 $('#qrDl').addEventListener('click',()=>{
   const c=$('#qrbox canvas'); if(!c) return;

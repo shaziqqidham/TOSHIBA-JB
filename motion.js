@@ -22,7 +22,7 @@
       img.addEventListener('error', () => setTimeout(() => {
         if (!img.isConnected || img.style.display === 'none' || !img.getAttribute('src')) done();
       }, 50));
-      setTimeout(done, 8000);
+      setTimeout(() => { if (box.offsetParent) done(); }, 8000);   // gambar tersekat; kad yang masih tersembunyi dibiarkan
     });
   }
   skeleton(document);
@@ -103,11 +103,15 @@
   document.addEventListener('pointerleave', release);
   addEventListener('blur', release);
 
-  /* 4. Velocity tilt: gambar produk dan logo condong mengikut kelajuan tatal */
-  const tiltBoxes = $$('.mosaic, .clients, .kgrid');
-  if (tiltBoxes.length) {
+  /* 4. Velocity tilt: gambar produk dan logo di laman utama condong mengikut kelajuan tatal.
+     Hanya kotak yang kelihatan dikemas kini. Tidak digunakan pada grid katalog (terlalu berat). */
+  const tiltBoxes = $$('.mosaic, .clients');
+  if (tiltBoxes.length && 'IntersectionObserver' in window) {
+    const vis = new Set();
+    const tio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) vis.add(e.target); else { vis.delete(e.target); e.target.style.removeProperty('--tilt'); } }));
+    tiltBoxes.forEach(b => tio.observe(b));
     let last = scrollY, lt = performance.now(), v = 0, raf = 0;
-    const set = d => tiltBoxes.forEach(b => b.style.setProperty('--tilt', d.toFixed(2) + 'deg'));
+    const set = d => vis.forEach(b => b.style.setProperty('--tilt', d.toFixed(1) + 'deg'));
     const tick = () => {
       const now = performance.now(), dt = clamp(now - lt, 8, 100), dy = scrollY - last;
       last = scrollY; lt = now;
@@ -119,6 +123,7 @@
     };
     addEventListener('scroll', () => {
       if (reduce.matches || raf) return;
+      if (!vis.size) { last = scrollY; return; }
       lt = performance.now() - 16;   // 'last' kekal pada kedudukan sebelum tatal bermula
       raf = requestAnimationFrame(tick);
     }, { passive: true });

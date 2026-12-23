@@ -1,4 +1,4 @@
-/* ============ TIPOGRAFI KINETIK (pratonton) ============
+/* ============ TIPOGRAFI KINETIK ============
    1. Huruf "berselerak" lalu tersusun apabila tajuk muncul.
    2. Lebar dan ketebalan huruf berubah mengikut kedudukan tatal.
    Dimatikan apabila pelawat memilih "kurangkan gerakan". */

@@ -1,7 +1,7 @@
-/* ============ MOD GELAP PENUH (pratonton) ============
-   Dimuat selepas styles.css dan glass.css pada preview-full.html (html.fx.dark).
-   Token warna ditukar ke obsidian; kad dan panel menjadi kaca kabur.
-   Gambar produk dan logo pelanggan kekal di atas jubin cerah supaya jelas. */
+/* ============ MOD GELAP ============
+   Aktif apabila pelawat memilih mod gelap (html.dark, lihat site.js). Untuk skrin sahaja.
+   Token warna ditukar ke obsidian; kad dan panel menjadi kaca.
+   Gambar produk dan logo pelanggan kekal di atas jubin putih supaya jelas. */
 html.dark{
   color-scheme:dark;
   --color-ink:#EEF2F7; --color-muted:#A3ADBA;
@@ -9,16 +9,15 @@ html.dark{
   --color-paper:#05070A; --color-surface:rgba(255,255,255,.045); --color-surface-2:rgba(255,255,255,.07); --color-surface-3:rgba(255,255,255,.11);
   --color-blue-soft:rgba(140,185,235,.14); --color-red-soft:rgba(228,37,38,.15); --color-green:#4ADE80; --color-green-soft:rgba(74,222,128,.14);
   --color-red-dark:#FF6B6B;
-  --color-header:rgba(6,9,13,.72);
+  --color-header:rgba(6,9,13,.95);
   --color-focus:#F7F9FC;
   --shadow-1:0 14px 36px rgba(0,0,0,.5);
-  --tile:linear-gradient(180deg,#F5F7FA,#E2E7EE);
 }
-/* Cahaya latar sebagai lapisan tetap sendiri: tidak dilukis semula semasa tatal */
-.dark body{background:var(--color-paper)}
-.dark body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;will-change:transform;background:
-  radial-gradient(60vw 50vh at 100% 0%,rgba(228,37,38,.13),transparent 70%),
-  radial-gradient(55vw 50vh at 0% 100%,rgba(120,170,225,.10),transparent 70%)}
+/* Cahaya latar dilukis sekali dan bergerak bersama halaman: tiada lapisan tetap yang perlu dicantum pada setiap bingkai */
+.dark body{background:
+  radial-gradient(60vw 620px at 100% 500px,rgba(228,37,38,.10),transparent 70%) 0 0/100% 2000px repeat-y,
+  radial-gradient(55vw 620px at 0% 1500px,rgba(120,170,225,.09),transparent 70%) 0 0/100% 2000px repeat-y,
+  var(--color-paper)}
 .dark :focus-visible{outline-color:var(--color-on-dark)}
 
 /* Kaca: kad dan panel. Tiada backdrop-filter (berat semasa tatal); rupa kaca daripada lapisan lut sinar dan sorotan tepi */
@@ -39,14 +38,18 @@ html.dark{
 /* Panel jawapan cabaran */
 .dark .before{background:rgba(0,0,0,.35)}
 
-/* Jubin cerah untuk gambar produk dan logo */
-.dark .card .img,.dark .mosaic figure{background:var(--tile)}
+/* Jubin putih untuk gambar produk dan logo */
+.dark .mosaic figure{border-color:transparent}
+.dark .client{background:var(--color-surface)}
 .dark .card .img .ico{background:#fff;color:var(--color-navy)}
 .dark .mosaic figcaption{color:#46505D}
 .dark .svc .si{color:#9CC3EE}
 .dark .client .lg{background:#fff;border-radius:12px;padding:var(--space-3)}
-.dark .client.dark .lg{background:var(--color-navy)}
+.dark .client.navy .lg{background:var(--color-navy)}
 .dark .clients{border-color:var(--color-rule)}
+/* Bar pelanggan berlatar putih dalam mod gelap: teksnya mesti gelap */
+.dark .trust{color:#18212C}
+.dark .trust-t .tag{color:#56616F}
 .dark .trust-t b span{color:#B81C1D}
 
 /* Kalkulator */
@@ -55,7 +58,6 @@ html.dark{
 .dark .calc .in{border-color:var(--color-rule)}
 
 /* Tajuk bahagian kinetik */
-.dark .h.kin{line-height:1.02}
 .dark .stage .h::before{color:var(--neon);text-shadow:0 0 14px var(--neon-glow)}
 
 /* ---------- Halaman katalog ---------- */
@@ -67,7 +69,6 @@ html.dark{
   background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
   background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 70% 80% at 30% 40%,#000 20%,transparent 80%);mask-image:radial-gradient(ellipse 70% 80% at 30% 40%,#000 20%,transparent 80%)}
 .dark .khero .wrap{position:relative}
-.dark .khero h1.kin{text-transform:uppercase;line-height:.95;max-width:100%;overflow-wrap:normal;word-break:keep-all}
 .dark .fchip:hover{border-color:var(--color-on-dark-2);color:var(--color-on-dark)}
 .dark .filters .glide{background:var(--color-on-dark);box-shadow:0 0 18px rgba(255,255,255,.18)}
 .dark .filters.has-glide .fchip.on{color:#05070A}

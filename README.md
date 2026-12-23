@@ -53,14 +53,27 @@ Dikongsi oleh `index.html` dan `katalog.html`. Semua kesan gerakan dimatikan jik
 | Tap pill glide | Navigasi atas (ikut bahagian yang dibaca) dan penapis katalog |
 | Skeleton handoff | Gambar produk dan logo pelanggan semasa dimuat |
 | Search expand | Kotak carian katalog (tekan `/` untuk terus mencari) |
-| Velocity tilt | Gambar produk dan logo condong mengikut kelajuan tatal |
+| Velocity tilt | Gambar produk dan logo di laman utama condong mengikut kelajuan tatal (tidak pada katalog, terlalu berat) |
 
-## Liquid Glass + Kinetic Type
+## Mod cerah dan gelap
 
-Halaman utama menggunakan mod gelap penuh (`<html class="fx dark">`):
+Lalai ialah mod cerah (biru laut, merah dan putih Toshiba). Butang bulan/matahari di kepala halaman menukar mod, dan pilihan disimpan dalam pelayar pelawat.
 
-- `glass.css`: latar obsidian, panel kaca kabur dengan tepi krom dan aksen merah neon pada hero, panel hasil kalkulator, surat penutup dan kaki halaman.
-- `dark.css`: menukar token warna supaya seluruh halaman gelap; kad dan panel menjadi kaca. Gambar produk dan logo pelanggan kekal di atas jubin cerah.
-- `kinetic.js`: tajuk bertanda `data-kin` menggunakan fon Anybody (`fonts/anybody-latin-wdth-normal.woff2`, OFL). Huruf berselerak lalu tersusun apabila muncul, dan lebar serta ketebalannya berubah mengikut tatal.
+- Pautan `?tema=gelap` atau `?tema=cerah` membuka halaman terus dalam mod itu.
+- `glass.css` dan `dark.css`: rupa kaca obsidian, hanya di bawah `html.dark` dan hanya untuk skrin.
+- `kinetic.js`: tajuk bertanda `data-kin` menggunakan fon Anybody (OFL) dalam kedua-dua mod.
+- `site.js`: suis mod dan butang cetak.
 
-Untuk kembali ke rupa cerah, buang kelas `fx dark` dan tiga pautan `glass.css`, `dark.css`, `kinetic.js` daripada `index.html`.
+## Fail lain
+
+| Fail | Kegunaan |
+|---|---|
+| `keperluan.js` | Soalan keperluan bagi produk ikut spesifikasi. Dipapar pada katalog dan ditambah pada mesej WhatsApp. Jangan letak nama jenama di sini. |
+| `privasi.html` | Notis privasi. Kemas kini tarikh apabila kandungan berubah. |
+| `404.html` | Halaman untuk pautan yang tidak wujud. |
+| `vendor/qrcode.min.js` | Penjana kod QR (MIT), disimpan sendiri. |
+| `logos/*.webp` | Semua logo pelanggan, disimpan sendiri. |
+
+Katalog memaparkan 12 produk dahulu (8 di telefon). Bilangan ini ditetapkan oleh `step()` dalam `katalog.html`.
+Data produk untuk Google (`ItemList`) berada dalam `<head>` `katalog.html`; kemas kini bersama `PRODUCTS` apabila produk berubah.
+Cetakan: gaya A4 berada di hujung `styles.css` (`@media print`). Laman utama 2 muka, katalog 4 muka.
